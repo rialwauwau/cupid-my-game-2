@@ -1,8 +1,9 @@
 local WIDTH, HEIGHT = 1200, 650
+local CENTER_CIRCLE_RADIUS = 90
 --jugadores uwu
 local player1 = {
-  x = 220,
-  y = 300,
+  x = 0,
+  y = 0,
   radius =24,
   speed = 260,
   color = {0.91, 0.29, 0.6},
@@ -10,8 +11,8 @@ local player1 = {
 }
 
 local player2 = {
-  x = 580,
-  y = 300,
+  x = 0,
+  y = 0,
   radius = 24,
   speed = 260,
   color = { 0.2, 0.72, 0.95 },
@@ -19,14 +20,30 @@ local player2 = {
 }
 --bolita
 local ball = {
-  x = 400,
-  y = 300,
+  x = 0,
+  y = 0,
   radius = 18,
   vx = 0,
   vy = 0,
   friction = 4.0,
   color = { 1, 1, 1,}
 }
+--los jugadores afuera del centro
+local function resetPositions()
+  local midX = WIDTH * 0.5
+  local midY = HEIGHT * 0.5
+  local offsetFromCircle = CENTER_CIRCLE_RADIUS + player1.radius + 70
+
+  player1.x = midX - offsetFromCircle
+  player1.y = midY - 45
+
+  player2.x = midX + offsetFromCircle
+  player2.y = midY + 45
+  ball.x = midX
+  ball.y = midY
+  ball.vx = 0
+  ball.vy = 0
+end
 --Mantener dentro de la pantalla y rebotar
 local function clampToScreen(entity)
   -- Izquierda y derecha
@@ -101,6 +118,7 @@ end
 
 function love.load()
   love.window.setMode(WIDTH, HEIGHT)
+  resetPositions()
 end
 
 function love.update(dt)
@@ -126,14 +144,18 @@ function love.update(dt)
 end
 
 function love.draw()
-  love.graphics.clear(0.12, 0.14, 0.18)
+  love.graphics.clear(0.16, 0.52, 0.22)
 
+  --lineas de la cancha
+  love.graphics.setColor(1, 1, 1, 0.35)
+  love.graphics.setLineWidth(3)
+  love.graphics.rectangle("line", 24, 24, WIDTH - 48, HEIGHT - 48)
+  love.graphics.line(WIDTH * 0.5, 24, WIDTH* 0.5, HEIGHT - 24)
+  love.graphics.circle("line", WIDTH * 0.5, HEIGHT * 0.5, CENTER_CIRCLE_RADIUS)
   --bola
   love.graphics.setColor(ball.color)
   love.graphics.circle("fill", ball.x, ball.y, ball.radius)
-
-
-  -- Jugadores
+  -- player
   love.graphics.setColor(player1.color)
   love.graphics.circle("fill", player1.x, player1.y, player1.radius)
 
@@ -141,7 +163,7 @@ function love.draw()
   love.graphics.circle("fill", player2.x, player2.y, player2.radius)
   -- HUD
   love.graphics.setColor(1, 1, 1)
-  love.graphics.print("P1: WASD | P2: IJKL", 10, 10)
+  love.graphics.printf("P1: WASD | P2: IJKL", 0, 8, WIDTH, "center")
 end
 
 function love.keypressed(key)
