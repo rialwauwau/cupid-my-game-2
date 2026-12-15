@@ -1,6 +1,6 @@
-# My Game 2
+# soccer engine
 
-[![My Game 2](https://cupid.hackclub.com/api/games/q2kn181f4f/thumbnail.png?v=4eb07168f42b)](https://cupid.hackclub.com/play/q2kn181f4f)
+[![soccer engine](https://cupid.hackclub.com/api/games/q2kn181f4f/thumbnail.png?v=a819fe1967bd)](https://cupid.hackclub.com/play/q2kn181f4f)
 
 there is 3 you can controll 2 as player 1 whit wasd and player 2 whit ijkl you can push the ball like in a soccer game
 
